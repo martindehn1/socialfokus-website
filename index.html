@@ -35,31 +35,88 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "Social Fokus",
-  "url": "https://socialfokus.de/",
-  "image": "https://socialfokus.de/assets/img/martin-dehn.jpg",
-  "description": "Social Fokus produziert an einem Drehtag den kompletten Video-Content für einen Monat: Konzept, Dreh, KI-gestützte Planung und professioneller Schnitt.",
-  "email": "martin.dehn1@gmail.com",
-  "telephone": "+4917641478059",
-  "areaServed": "DE",
-  "founder": {
-    "@type": "Person",
-    "name": "Martin Dehn",
-    "sameAs": [
-      "https://www.tiktok.com/@martin.dehn",
-      "https://www.youtube.com/martindehn",
-      "https://www.instagram.com/martin.dehn/",
-      "https://www.facebook.com/martin.dehn.35/",
-      "https://www.snapchat.com/@martin.dehn"
-    ]
-  },
-  "sameAs": [
-    "https://www.tiktok.com/@martin.dehn",
-    "https://www.youtube.com/martindehn",
-    "https://www.instagram.com/martin.dehn/",
-    "https://www.facebook.com/martin.dehn.35/",
-    "https://www.snapchat.com/@martin.dehn"
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "name": "Social Fokus",
+      "url": "https://socialfokus.de/",
+      "image": "https://socialfokus.de/assets/img/martin-dehn.jpg",
+      "description": "Social Fokus produziert an einem Drehtag den kompletten Video-Content für einen Monat: Konzept, Dreh, KI-gestützte Planung und professioneller Schnitt.",
+      "email": "martin.dehn1@gmail.com",
+      "telephone": "+4917641478059",
+      "areaServed": "DE",
+      "founder": {
+        "@type": "Person",
+        "name": "Martin Dehn",
+        "sameAs": [
+          "https://www.tiktok.com/@martin.dehn",
+          "https://www.youtube.com/martindehn",
+          "https://www.instagram.com/martin.dehn/",
+          "https://www.facebook.com/martin.dehn.35/",
+          "https://www.snapchat.com/@martin.dehn"
+        ]
+      },
+      "sameAs": [
+        "https://www.tiktok.com/@martin.dehn",
+        "https://www.youtube.com/martindehn",
+        "https://www.instagram.com/martin.dehn/",
+        "https://www.facebook.com/martin.dehn.35/",
+        "https://www.snapchat.com/@martin.dehn"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Was kostet ein Drehtag mit Social Fokus?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Das hängt vom Umfang ab — wie viele Videos, ob Martin selbst vor der Kamera steht, und ob Grafik oder Webseite dazukommen sollen. Auf Anfrage per WhatsApp oder E-Mail gibt es ein passendes Angebot."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Muss ich mich auf den Drehtag vorbereiten?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. Social Fokus bringt Profi-Equipment und fertige Content-Ideen mit. Ein kurzes Kennenlerngespräch vorab reicht, damit Branche und Ziele klar sind."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Sehe ich die Videos, bevor sie gepostet werden?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Nach dem Schnitt landet jedes Video im Redaktionsplan des Kunden, der vor der Veröffentlichung sein Go gibt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Muss Martin Dehn selbst in den Videos zu sehen sein?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein, das ist optional. Auf Wunsch bringt Martin Dehn seine Reichweite von 600.000 Abonnenten direkt in den Content ein."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Für welche Branchen eignet sich Social Fokus?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Social Fokus hat bereits für E-Mobility-Marken, Familien-/Kids-Angebote, Versicherungen und weitere Branchen produziert."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie schnell kann ein Drehtag stattfinden?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nach dem ersten Gespräch wird gemeinsam ein Drehtermin vereinbart, der zum Kalender des Kunden passt."
+          }
+        }
+      ]
+    }
   ]
 }
 </script>
@@ -86,7 +143,8 @@
     <a href="#ablauf">Ablauf</a>
     <a href="#kunden">Kunden</a>
     <a href="#martin">Über mich</a>
-    <a href="#kontakt" class="nav-cta">Kontakt aufnehmen</a>
+    <a href="#faq">FAQ</a>
+    <a href="#kontakt" class="nav-cta">Drehtag anfragen</a>
   </nav>
   <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen" aria-expanded="false">
     <span></span><span></span><span></span>
@@ -464,6 +522,46 @@
           <a href="#kontakt" class="btn btn-primary">Jetzt Drehtag anfragen</a>
         </div>
 
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="section-inner">
+      <p class="tag reveal" data-reveal>Häufige Fragen</p>
+      <h2 class="reveal" data-reveal>Noch <span class="accent">Fragen?</span> Hier die Antworten.</h2>
+
+      <div class="faq-list">
+        <details class="faq-item reveal" data-reveal>
+          <summary>Was kostet ein Drehtag mit Social Fokus?</summary>
+          <p>Das hängt vom Umfang ab — wie viele Videos, ob Martin selbst vor der Kamera steht, und ob Grafik oder Webseite dazukommen sollen. Schreib uns kurz dein Anliegen per WhatsApp oder E-Mail, dann bekommst du ein passendes Angebot.</p>
+        </details>
+
+        <details class="faq-item reveal" data-reveal>
+          <summary>Muss ich mich auf den Drehtag vorbereiten?</summary>
+          <p>Nein. Wir bringen Profi-Equipment und fertige Content-Ideen mit — du musst nichts organisieren. Ein kurzes Kennenlerngespräch vorab reicht, damit wir deine Branche und Ziele verstehen.</p>
+        </details>
+
+        <details class="faq-item reveal" data-reveal>
+          <summary>Sehe ich die Videos, bevor sie gepostet werden?</summary>
+          <p>Ja. Nach dem Schnitt landet jedes Video in deinem Redaktionsplan — du siehst genau, was wann läuft, und gibst dein Go, bevor etwas live geht.</p>
+        </details>
+
+        <details class="faq-item reveal" data-reveal>
+          <summary>Muss Martin selbst in meinen Videos zu sehen sein?</summary>
+          <p>Nein, das ist optional. Viele Kunden lassen ihr eigenes Team vor die Kamera. Auf Wunsch bringt Martin aber gerne seine 600.000 Abonnenten Reichweite direkt mit ein.</p>
+        </details>
+
+        <details class="faq-item reveal" data-reveal>
+          <summary>Für welche Branchen eignet sich das?</summary>
+          <p>Wir haben schon für E-Mobility-Marken, Familien-/Kids-Angebote, Versicherungen und weitere Branchen gedreht. Entscheidend ist nicht die Branche, sondern dass du Content brauchst, der wirklich gesehen wird.</p>
+        </details>
+
+        <details class="faq-item reveal" data-reveal>
+          <summary>Wie schnell kann es losgehen?</summary>
+          <p>Nach dem ersten Gespräch finden wir gemeinsam einen Drehtermin, der zu deinem Kalender passt. Meld dich einfach — den Rest besprechen wir persönlich.</p>
+        </details>
       </div>
     </div>
   </section>
