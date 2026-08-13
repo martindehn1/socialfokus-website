@@ -108,6 +108,20 @@ const DOENER_SHOPS = [
     googleCount: 623,
     note: "Hausgemachtes Brot, perfekt gewürztes Fleisch. Klarer Geheimtipp.",
     videoUrl: null
+  },
+  {
+    name: "Döner Queen",
+    district: "Harburg",
+    plz: "21073",
+    lat: 53.4604, lng: 9.9832,
+    verdict: "good",
+    verdictLabel: "Top-Empfehlung",
+    address: "Harburger Ring 24, 21073 Hamburg",
+    martinRating: 8.5,
+    googleRating: null,
+    googleCount: null,
+    note: "Schmeckt allgemein richtig gut — und vor allem: einer der wenigen Läden, die ihre Preise kaum erhöht haben, als überall sonst teurer wurde. Davor ziehe ich meinen Hut. Im Vergleich zu früher hat der Döner allerdings etwas nachgelassen, es ist weniger drin — das spiegelt wohl die Einsparungen wider. Unterm Strich trotzdem ganz lecker.",
+    videoUrl: "https://www.tiktok.com/@martin.dehn/video/7330361120550669601"
   }
 ];
 
@@ -122,26 +136,36 @@ const MARTIN_TIPS = [
 
 function verdictClass(v) { return v; }
 
+function googleRatingText(shop) {
+  if (typeof shop.googleRating !== "number") return "noch nicht erfasst";
+  const count = typeof shop.googleCount === "number" ? ` (${shop.googleCount})` : "";
+  return `<strong>${shop.googleRating.toFixed(1)}★</strong>${count}`;
+}
+
+function mapsQuery(shop) {
+  return encodeURIComponent(shop.address || `${shop.name} ${shop.district} Hamburg`);
+}
+
 function shopCardHtml(shop) {
   return `
     <article class="shop-card" data-plz="${shop.plz}">
       <div class="shop-card-top">
         <div>
           <h3>${shop.name}</h3>
-          <div class="district">${shop.district} · ${shop.plz}</div>
+          <div class="district">${shop.address || `${shop.district} · ${shop.plz}`}</div>
         </div>
         <span class="verdict-badge ${verdictClass(shop.verdict)}">${shop.verdictLabel}</span>
       </div>
       <div class="ratings">
         <span>Martin: <strong>${shop.martinRating.toFixed(1)}/10</strong></span>
-        <span>Google: <strong>${shop.googleRating.toFixed(1)}★</strong> (${shop.googleCount})</span>
+        <span>Google: ${googleRatingText(shop)}</span>
       </div>
       <p class="note">${shop.note}</p>
       <div class="shop-card-actions">
         <a class="btn-mini video" href="${shop.videoUrl || '#'}" ${shop.videoUrl ? 'target="_blank" rel="noopener"' : 'aria-disabled="true"'}>
           ${shop.videoUrl ? "▶ Video ansehen" : "Video folgt"}
         </a>
-        <a class="btn-mini" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(shop.name + ' ' + shop.district + ' Hamburg')}" target="_blank" rel="noopener">Auf Google Maps</a>
+        <a class="btn-mini" href="https://www.google.com/maps/search/?api=1&query=${mapsQuery(shop)}" target="_blank" rel="noopener">Auf Google Maps</a>
       </div>
     </article>
   `;
@@ -174,9 +198,9 @@ function initMap() {
 
       const popupHtml = `
         <div class="popup-shop-name">${shop.name}</div>
-        <div class="popup-shop-meta">${shop.district} · ${shop.plz}</div>
+        <div class="popup-shop-meta">${shop.address || `${shop.district} · ${shop.plz}`}</div>
         <span class="popup-shop-verdict ${verdictClass(shop.verdict)}">${shop.verdictLabel}</span><br/>
-        <div class="popup-shop-meta">Martin: <strong>${shop.martinRating.toFixed(1)}/10</strong> · Google: <strong>${shop.googleRating.toFixed(1)}★</strong></div>
+        <div class="popup-shop-meta">Martin: <strong>${shop.martinRating.toFixed(1)}/10</strong> · Google: ${googleRatingText(shop)}</div>
         ${shop.videoUrl ? `<a class="popup-video-link" href="${shop.videoUrl}" target="_blank" rel="noopener">▶ Martins Video ansehen</a>` : `<span class="popup-video-link" style="color:var(--text-faint)">Video folgt bald</span>`}
       `;
 
