@@ -1,0 +1,118 @@
+/* Self-contained contact section. Without JavaScript the direct links remain. */
+.project-contact {
+  --ink: var(--accent-2, var(--link));
+  --paper: var(--bg-card, var(--bg));
+  --edge: var(--line, var(--border));
+  position: relative;
+  width: min(100%, 46rem);
+  margin: 0 auto;
+  scroll-margin-top: 6rem;
+  text-align: center;
+}
+.project-contact [hidden] { display: none; }
+.project-byline {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: 1.15rem;
+  font-size: .9375rem;
+  font-weight: 600;
+}
+.project-byline img { border-radius: 50%; object-fit: cover; object-position: 40% 24%; }
+.project-contact h2 { margin: 0 auto; text-wrap: balance; }
+.project-contact h2:focus { outline: none; }
+.project-intro, .project-direct, .project-help {
+  font-size: .9375rem;
+  color: var(--text-dim);
+  line-height: 1.55;
+}
+.project-intro { margin: .875rem 0 0; }
+.project-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .875rem;
+  margin-top: 2rem;
+}
+.project-contact button {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  border: none;
+}
+.project-options button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  text-align: left;
+  gap: .9rem;
+  padding: 1.25rem 1rem;
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-lg, 18px);
+  transition: border-color .2s ease;
+}
+.project-options button:hover, .project-editor textarea:focus { border-color: var(--ink); }
+.project-options svg:first-child {
+  padding: 10px;
+  border-radius: 14px;
+  color: var(--ink);
+  background: var(--accent-soft, #eaf3ff);
+}
+.project-options svg:last-child { color: var(--text-dim); }
+.project-options strong { display: block; font-size: 1rem; line-height: 1.3; font-weight: 600; }
+.project-options small { display: block; margin-top: .25rem; font-size: .8125rem; line-height: 1.4; color: var(--text-dim); }
+.project-direct {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 .75rem;
+  margin: 1.75rem auto 0;
+}
+.project-editor:not([hidden]) + .project-direct { display: none; }
+.project-direct a, .project-editor button {
+  display: inline-block;
+  color: var(--ink);
+  padding: .5rem .3rem;
+  font-size: .9375rem;
+  overflow-wrap: anywhere;
+}
+.project-direct a:hover, .project-editor button:hover { text-decoration: underline; text-underline-offset: .2em; }
+.project-editor { max-width: 36rem; margin: 1.375rem auto 0; text-align: left; }
+.project-editor label { font-size: .9375rem; font-weight: 600; }
+.project-editor textarea {
+  display: block;
+  width: 100%;
+  margin: .5rem 0 .75rem;
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--text);
+  border: 1px solid var(--edge);
+  padding: 1rem;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  resize: vertical;
+  min-height: 8rem;
+}
+.project-help { font-size: .875rem; }
+.project-send { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.25rem 0 .5rem; }
+.project-send a { flex: 1 1 12rem; justify-content: center; padding: .8rem 1rem; font-size: 1rem; }
+.project-editor button { padding-left: 0; }
+.project-contact :is(button, a, textarea):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+@media (max-width: 46rem) {
+  .project-contact { max-width: 29rem; }
+  .project-options { grid-template-columns: 1fr; gap: .625rem; margin-top: 1.375rem; }
+  .project-options button { padding: .9rem; gap: .75rem; }
+  .project-direct { margin-top: 1.25rem; }
+  .project-direct span { flex-basis: 100%; }
+}
+@media (max-width: 23rem) {
+  .project-options button { padding: .875rem .625rem; gap: .625rem; }
+  .project-options small { display: none; }
+  .project-contact .project-direct a { font-size: .875rem; }
+}
